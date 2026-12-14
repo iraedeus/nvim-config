@@ -15,10 +15,9 @@ vim.keymap.set('n', '<leader>n', ':Neotree toggle<CR>', { desc = 'Neotree open f
 vim.keymap.set('n', '<leader>b', ':Neotree buffers toggle<CR>', { desc = 'Neotree open buffers' })
 
 -- Import Rename
-vim.keymap.set('n', '<leader>rr', ':ImportRename<CR>', { desc = 'Rename file & update imports' })
-vim.keymap.set('n', '<leader>rm', ':ImportMove<CR>', { desc = 'Move file & update imports' })
-vim.keymap.set('n', '<leader>rR', ':ImportRenameDir<CR>', { desc = 'Rename dir and update imports' })
-vim.keymap.set('n', '<leader>rM', ':ImportMoveDir<CR>', { desc = 'Move dir and update imports' })
+-- ImportRename/ImportMove работают и для файлов, и для директорий (курсор в neo-tree)
+vim.keymap.set('n', '<leader>rr', ':ImportRename<CR>', { desc = 'Rename file/dir & update imports' })
+vim.keymap.set('n', '<leader>rm', ':ImportMove<CR>', { desc = 'Move file/dir & update imports' })
 
 -- Telescope
 local builtin = require('telescope.builtin')
@@ -32,9 +31,9 @@ vim.keymap.set('n', '<leader>gb', builtin.git_branches, { desc = 'Telescope git 
 
 -- LSP saga
 vim.keymap.set('n', 'gd', '<cmd>Lspsaga peek_definition<CR>', { desc = 'LSP saga go to definition' })
+vim.keymap.set('n', '<leader>gd', '<cmd>Lspsaga peek_definition<CR>', { desc = 'LSP saga go to definition' })
 vim.keymap.set('n', 'gi', '<cmd>Lspsaga peek_implementation<CR>', { desc = 'LSP saga implementation' })
-vim.keymap.set('n', 'gr', '<cmd>Lspsaga finder<CR>', { desc = 'LSP saga references' })
-vim.keymap.set('n', 'K', '<cmd>Lspsaga hover_doc<CR>', { desc = 'LSP saga hover docs' })
+-- K и gr задаются буферно в LspAttach (lua/plugins/lsp.lua)
 
 -- DAP
 vim.keymap.set("n", "<Leader>db", function() require("dap").toggle_breakpoint() end,

@@ -26,7 +26,7 @@ end
 -- ─── path helpers ──────────────────────────────────────────
 
 function M.path_join(...)
-    return table.concat({ ... }, "/"):gsub("//+", "/")
+    return (table.concat({ ... }, "/"):gsub("//+", "/"))
 end
 
 function M.find_project_root(start_path)
